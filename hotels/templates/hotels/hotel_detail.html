@@ -1,0 +1,171 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ hotel.name }} | Hotelino{% endblock %}
+
+{% block content %}
+
+<section class="content-card">
+    <div class="detail-header">
+        <h1>{{ hotel.name }}</h1>
+
+        <p class="muted">
+            {{ hotel.city.name }}، {{ hotel.city.province }}
+
+            {% if hotel.star_rating %}
+                | {{ hotel.star_rating }} ستاره
+            {% endif %}
+        </p>
+
+        <p>{{ hotel.address }}</p>
+    </div>
+</section>
+
+
+<!-- تصاویر هتل -->
+<div class="gallery">
+    {% for photo in hotel.images.all %}
+        <img src="{{ photo.image.url }}" alt="{{ hotel.name }}">
+    {% empty %}
+        <div class="no-image">
+            تصویری برای این هتل ثبت نشده است.
+        </div>
+    {% endfor %}
+</div>
+
+
+<!-- اطلاعات هتل -->
+<section class="content-card">
+
+    <h2>درباره هتل</h2>
+
+    <p>
+        {{ hotel.description|default:"توضیحاتی برای این هتل ثبت نشده است." }}
+    </p>
+
+    <p>
+        <strong>شماره تماس:</strong>
+        {{ hotel.phone_number }}
+    </p>
+
+    <h3>امکانات هتل</h3>
+
+    <div class="amenities">
+        {% for amenity in hotel.amenities.all %}
+            <span>{{ amenity.name }}</span>
+        {% empty %}
+            <span>امکاناتی ثبت نشده است.</span>
+        {% endfor %}
+    </div>
+
+</section>
+
+
+<!-- رزرو اتاق -->
+<section class="content-card">
+
+    <h2>اتاق‌های قابل رزرو</h2>
+
+    {% if room_types %}
+
+        {% if request.user.is_authenticated %}
+
+            <form method="post" action="{% url 'booking:create' hotel.id %}">
+
+                {% csrf_token %}
+
+                <label for="room_type">نوع اتاق</label>
+
+                <select name="room_type" id="room_type" required>
+
+                    {% for room in room_types %}
+
+                        <option value="{{ room.id }}">
+
+                            {{ room.name }} |
+
+                            ظرفیت هر اتاق: {{ room.capacity }} نفر |
+
+                            قیمت هر شب: {{ room.base_price }}
+
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+
+                <div class="two-columns">
+
+                    <div>
+                        <label for="check_in">تاریخ ورود</label>
+
+                        <input
+                            type="date"
+                            name="check_in"
+                            id="check_in"
+                            required
+                        >
+                    </div>
+
+
+                    <div>
+                        <label for="check_out">تاریخ خروج</label>
+
+                        <input
+                            type="date"
+                            name="check_out"
+                            id="check_out"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+
+                <label for="quantity">تعداد اتاق</label>
+
+                <input
+                    type="number"
+                    name="quantity"
+                    id="quantity"
+                    min="1"
+                    value="1"
+                    required
+                >
+
+
+                <button type="submit" class="btn">
+                    ادامه و ثبت رزرو
+                </button>
+
+            </form>
+
+
+        {% else %}
+
+            <p>
+                برای رزرو این هتل ابتدا وارد حساب کاربری خود شوید.
+            </p>
+
+            <a
+                class="btn"
+                href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}"
+            >
+                ورود برای رزرو
+            </a>
+
+        {% endif %}
+
+
+    {% else %}
+
+        <p>
+            در حال حاضر اتاق تأییدشده‌ای برای رزرو وجود ندارد.
+        </p>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

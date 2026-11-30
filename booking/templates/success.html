@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}تأیید رزرو{% endblock %}
+
+{% block content %}
+<div class="form-card">
+    {% if booking.status == "CONFIRMED" or booking.status == "PAID" %}
+        <div class="success-icon">✓</div>
+        <h1>رزرو شما با موفقیت ثبت شد!</h1>
+    {% else %}
+        <h1>وضعیت رزرو</h1>
+        <p>وضعیت فعلی: {{ booking.get_status_display }}</p>
+    {% endif %}
+
+    <p><strong>هتل:</strong> {{ booking.hotel.name }}</p>
+    <p><strong>شماره رزرو:</strong> {{ booking.id }}</p>
+    <p><strong>ورود:</strong> {{ booking.check_in }}</p>
+    <p><strong>خروج:</strong> {{ booking.check_out }}</p>
+    <p><strong>مبلغ:</strong> {{ booking.total_amount }} تومان</p>
+
+    <h3>اتاق‌های رزرو شده</h3>
+    {% for item in items %}
+        <p>
+            {{ item.room_type.name }} -
+            {{ item.quantity }} اتاق
+        </p>
+    {% endfor %}
+
+    <a href="{% url 'hotels:home' %}" class="btn">
+        بازگشت به صفحه اصلی
+    </a>
+</div>
+{% endblock %}

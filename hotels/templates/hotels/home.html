@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Hotelino | رزرو هتل{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <h1>اقامت بعدی خودت را پیدا کن</h1>
+    <p>هتل موردنظرت را جست‌وجو کن و آنلاین رزرو کن.</p>
+
+    <form method="get" class="search-form">
+        <input
+            type="text"
+            name="q"
+            value="{{ search }}"
+            placeholder="نام هتل یا شهر..."
+        >
+
+        <select name="city">
+            <option value="">همه شهرها</option>
+            {% for city in cities %}
+                <option
+                    value="{{ city.id }}"
+                    {% if selected_city == city.id|stringformat:"s" %}
+                        selected
+                    {% endif %}
+                >
+                    {{ city.name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit" class="btn">جست‌وجو</button>
+    </form>
+</section>
+
+<section>
+    <div class="section-heading">
+        <h2>
+            {% if search or selected_city %}
+                نتایج جست‌وجو
+            {% else %}
+                پیشنهادهای Hotelino
+            {% endif %}
+        </h2>
+        <span class="muted">۱۰ هتل منتخب</span>
+    </div>
+
+    <div class="hotel-grid">
+        {% for hotel in hotels %}
+            <a class="hotel-card" href="{% url 'hotels:detail' hotel.slug %}">
+                {% with photo=hotel.images.all|first %}
+                    {% if photo %}
+                        <img src="{{ photo.image.url }}" alt="{{ hotel.name }}">
+                    {% else %}
+                        <div class="no-image">بدون تصویر</div>
+                    {% endif %}
+                {% endwith %}
+
+                <div class="hotel-card-body">
+                    <h3>{{ hotel.name }}</h3>
+                    <p class="muted">{{ hotel.city.name }}، {{ hotel.city.province }}</p>
+
+                    {% if hotel.star_rating %}
+                        <p class="stars">★ {{ hotel.star_rating }} ستاره</p>
+                    {% endif %}
+
+                    <span class="text-link">مشاهده جزئیات ←</span>
+                </div>
+            </a>
+        {% empty %}
+            <p>هتلی با این مشخصات پیدا نشد.</p>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

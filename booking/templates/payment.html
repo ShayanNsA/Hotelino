@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}پرداخت رزرو{% endblock %}
+
+{% block content %}
+<div class="form-card">
+    <h1>پرداخت رزرو</h1>
+
+    <p><strong>هتل:</strong> {{ booking.hotel.name }}</p>
+    <p><strong>تاریخ ورود:</strong> {{ booking.check_in }}</p>
+    <p><strong>تاریخ خروج:</strong> {{ booking.check_out }}</p>
+
+    <hr>
+
+    {% for item in items %}
+        <p>
+            {{ item.room_type.name }} |
+            {{ item.quantity }} اتاق |
+            {{ item.line_total }} تومان
+        </p>
+    {% endfor %}
+
+    <h2>مبلغ قابل پرداخت: {{ booking.total_amount }} تومان</h2>
+
+    <p class="muted">
+        این صفحه درگاه پرداخت آزمایشی Hotelino است.
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn">
+            پرداخت آزمایشی موفق
+        </button>
+    </form>
+</div>
+{% endblock %}

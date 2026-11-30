@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}رزرو {{ hotel.name }}{% endblock %}
+
+{% block content %}
+<div class="form-card">
+    <h1>رزرو اتاق در {{ hotel.name }}</h1>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <label>نوع اتاق</label>
+        <select name="room_type" required>
+            {% for room in room_types %}
+                <option value="{{ room.id }}">
+                    {{ room.name }} - هر شب {{ room.base_price }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label>تاریخ ورود</label>
+        <input type="date" name="check_in" required>
+
+        <label>تاریخ خروج</label>
+        <input type="date" name="check_out" required>
+
+        <label>تعداد اتاق</label>
+        <input type="number" name="quantity" min="1" value="1" required>
+
+        <button class="btn" type="submit">ادامه رزرو</button>
+    </form>
+</div>
+{% endblock %}

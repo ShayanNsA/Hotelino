@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}ورود | Hotelino{% endblock %}
+
+{% block content %}
+<div class="form-card">
+    <h1>ورود یا ثبت‌نام</h1>
+    <p class="muted">شماره موبایل خود را وارد کنید.</p>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <label>شماره موبایل</label>
+        <input
+            type="text"
+            name="phone_number"
+            value="{{ phone }}"
+            placeholder="09123456789"
+            required
+        >
+
+        <button type="submit" class="btn">دریافت کد تأیید</button>
+    </form>
+
+    <p class="muted small">
+        کد تأیید برای تست در ترمینال پروژه نمایش داده می‌شود.
+    </p>
+</div>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}پروفایل من{% endblock %}
+
+{% block content %}
+<div class="form-card">
+    <h1>تکمیل پروفایل</h1>
+    <p class="muted">
+        برای تکمیل اطلاعات حساب، فرم زیر را پر کنید.
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <label>شماره موبایل</label>
+        <input
+            type="text"
+            value="{{ request.user.phone_number }}"
+            disabled
+        >
+
+        <label>نام</label>
+        <input
+            type="text"
+            name="first_name"
+            value="{{ request.user.first_name }}"
+            required
+        >
+
+        <label>نام خانوادگی</label>
+        <input
+            type="text"
+            name="last_name"
+            value="{{ request.user.last_name }}"
+            required
+        >
+
+        <label>ایمیل</label>
+        <input
+            type="email"
+            name="email"
+            value="{{ request.user.email }}"
+        >
+
+        <button type="submit" class="btn">ذخیره اطلاعات</button>
+    </form>
+</div>
+{% endblock %}

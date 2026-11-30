@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}تأیید شماره موبایل{% endblock %}
+
+{% block content %}
+<div class="form-card">
+    <h1>تأیید شماره موبایل</h1>
+    <p class="muted">
+        کد ارسال‌شده برای {{ phone }} را وارد کنید.
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <label>کد تأیید</label>
+        <input
+            type="text"
+            name="otp_code"
+            maxlength="6"
+            inputmode="numeric"
+            placeholder="کد ۶ رقمی"
+            required
+        >
+
+        <button type="submit" class="btn">تأیید و ورود</button>
+    </form>
+
+    <p class="muted small" id="timer">
+        زمان باقی‌مانده اعتبار کد:
+        <span id="countdown">{{ remaining }}</span> ثانیه
+    </p>
+
+    <a href="{% url 'accounts:login' %}?phone={{ phone|urlencode }}">
+        درخواست کد جدید
+    </a>
+</div>
+
+<script>
+    let remaining = Number("{{ remaining }}");
+    const countdown = document.getElementById("countdown");
+
+    const timer = setInterval(() => {
+        if (remaining <= 0) {
+            clearInterval(timer);
+            countdown.textContent = "تمام شد";
+            return;
+        }
+
+        remaining--;
+        countdown.textContent = remaining;
+    }, 1000);
+</script>
+{% endblock %}

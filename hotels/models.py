@@ -43,7 +43,9 @@ class Hotel(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     def save(self, *args, **kwargs):
-        self.slug = self.slug or f"{slugify(self.name, allow_unicode=True)}-{uuid4().hex[:6]}"
+        if not self.slug:
+            self.slug = f"hotel-{uuid4().hex[:8]}"
+
         super().save(*args, **kwargs)
 
     def __str__(self):
